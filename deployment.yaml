@@ -1,0 +1,20 @@
+cat <<EOF > k8s/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-class
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-class
+  template:
+    metadata:
+      labels:
+        app: nginx-class
+    spec:
+      containers:
+      - name: nginx
+        image: $DOCKER_USERNAME/$IMAGE_NAME:latest
+        ports:
+        - containerPort: 80
